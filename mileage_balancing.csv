@@ -1,0 +1,25 @@
+Train_ID,Date,Bogie_Usage_Pct,BrakePad_Usage_Pct,HVAC_Usage_Pct,Motor_Usage_Pct,Average_Usage_Pct,Critical_Components,Priority,Recommendation,Balancing_Score,Notes
+CR101,2025-01-20,46.2,46.2,46.2,46.2,46.2,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR102,2025-01-20,66.1,66.1,66.1,66.1,66.1,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR103,2025-01-20,64.0,64.0,64.0,64.0,64.0,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR104,2025-01-20,66.8,66.8,66.8,66.8,66.8,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR105,2025-01-20,85.6,85.6,85.6,85.6,85.6,,High,Reduce_Service_Hours,100.0,Balancing required: 0 critical components
+CR106,2025-01-20,38.4,38.4,38.4,38.4,38.4,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR107,2025-01-20,64.2,64.2,64.2,64.2,64.2,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR108,2025-01-20,57.3,57.3,57.3,57.3,57.3,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR109,2025-01-20,56.5,56.5,56.5,56.5,56.5,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR110,2025-01-20,23.2,23.2,23.2,23.2,23.2,,Low,Increase_Service_Hours,100.0,Balancing required: 0 critical components
+CR111,2025-01-20,94.7,94.7,94.7,94.7,94.7,"Bogie_Mileage,BrakePad_Mileage,HVAC_Hours,Motor_Hours,Traction_Mileage",Critical,Immediate_Maintenance,100.0,Balancing required: 5 critical components
+CR112,2025-01-20,23.5,23.5,23.5,23.5,23.5,,Low,Increase_Service_Hours,100.0,Balancing required: 0 critical components
+CR113,2025-01-20,51.8,51.8,51.8,51.8,51.8,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR114,2025-01-20,41.6,41.6,41.6,41.6,41.6,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR115,2025-01-20,28.3,28.3,28.3,28.3,28.3,,Low,Increase_Service_Hours,100.0,Balancing required: 0 critical components
+CR116,2025-01-20,17.1,17.1,17.1,17.1,17.1,,Low,Increase_Service_Hours,100.0,Balancing required: 0 critical components
+CR117,2025-01-20,32.1,32.1,32.1,32.1,32.1,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR118,2025-01-20,88.2,88.2,88.2,88.2,88.2,,High,Reduce_Service_Hours,100.0,Balancing required: 0 critical components
+CR119,2025-01-20,37.9,37.9,37.9,37.9,37.9,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR120,2025-01-20,47.5,47.5,47.5,47.5,47.5,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR121,2025-01-20,51.8,51.8,51.8,51.8,51.8,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR122,2025-01-20,20.5,20.5,20.5,20.5,20.5,,Low,Increase_Service_Hours,100.0,Balancing required: 0 critical components
+CR123,2025-01-20,68.7,68.7,68.7,68.7,68.7,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
+CR124,2025-01-20,43.6,43.6,43.6,43.6,43.6,,Medium,Maintain_Current_Schedule,100.0,Balancing required: 0 critical components
