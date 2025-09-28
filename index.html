@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TransitX | Intelligent Fleet Optimization</title>
+    <title>MetrOps | Intelligent Fleet Optimization</title>
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Chart.js for Animated Charts -->
@@ -514,23 +513,23 @@
         
     </style>
 </head>
-<body>
+<body style="overflow: auto;">
 
     <!-- LOGIN PAGE -->
-    <div id="login-page">
+    <div id="login-page" class="fade-out hidden">
         <div class="login-container">
             <div class="login-header">
-                <h1>TransitX</h1>
+                <h1>MetrOps</h1>
                 <p>Intelligent Fleet Optimization</p>
             </div>
             <form id="login-form" class="login-form">
                 <div class="input-group">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="username" class="input-field" placeholder="Username" required>
+                    <input type="text" id="username" class="input-field" placeholder="Username" required="">
                 </div>
                 <div class="input-group">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="password" class="input-field" placeholder="Password" required>
+                    <input type="password" id="password" class="input-field" placeholder="Password" required="">
                 </div>
                 <button type="submit" class="login-btn">Login</button>
                 <div id="login-error" class="login-error">Invalid username or password.</div>
@@ -539,7 +538,7 @@
     </div>
 
     <!-- DASHBOARD APPLICATION (Initially Hidden) -->
-    <div id="dashboard-app" class="hidden">
+    <div id="dashboard-app" class="fade-in">
         <nav class="sidebar">
             <div class="sidebar-header">
                 <div class="user-profile">
@@ -551,9 +550,9 @@
                 </div>
             </div>
             <ul class="sidebar-links">
-                <li><a href="#fleet-overview" class="nav-link active"><i class="fas fa-chart-pie"></i> Fleet Overview</a></li>
-                <li><a href="#fitness-certs" class="nav-link"><i class="fas fa-file-medical-alt"></i> Fitness Certificates</a></li>
-                <li><a href="#maintenance" class="nav-link"><i class="fas fa-tools"></i> Maintenance & Jobs</a></li>
+                <li><a href="#fleet-overview" class="nav-link"><i class="fas fa-chart-pie"></i> Fleet Overview</a></li>
+                <li><a href="#fitness-certs" class="nav-link active"><i class="fas fa-file-medical-alt"></i> Fitness Certificates</a></li>
+                <li><a href="#maintenance" class="nav-link"><i class="fas fa-tools"></i> Maintenance &amp; Jobs</a></li>
                 <li><a href="#cleaning" class="nav-link"><i class="fas fa-broom"></i> Train Cleaning</a></li>
                 <li><a href="#mileage" class="nav-link"><i class="fas fa-tachometer-alt"></i> Mileage Balancing</a></li>
                 <li><a href="#depot" class="nav-link"><i class="fas fa-map-signs"></i> Depot Pathfinding</a></li>
@@ -561,6 +560,7 @@
                 <li><a href="#ml-insights" class="nav-link"><i class="fas fa-brain"></i> ML Insights</a></li>
                 <li><a href="#priority" class="nav-link"><i class="fas fa-fire-alt"></i> Priority Management</a></li>
                 <li><a href="#scenario" class="nav-link"><i class="fas fa-theater-masks"></i> Scenario Analysis</a></li>
+                <li><a href="#inventory" class="nav-link"><i class="fas fa-boxes"></i> Inventory Management</a></li>
             </ul>
             <div class="sidebar-footer">
                 <a id="logout-link" class="sidebar-links" style="margin: 0; padding: 0;">
@@ -587,10 +587,10 @@
                         <div class="line line2"></div>
                         <div class="line line3"></div>
                     </div>
-                    <h1 class="website-name">TransitX</h1>
+                    <h1 class="website-name">MetrOps</h1>
                 </div>
                 <div class="header-right">
-                    <div class="last-updated">Last Updated: <span id="last-updated-time"></span></div>
+                    <div class="last-updated">Last Updated: <span id="last-updated-time">12:41:15 AM</span></div>
                     <button class="refresh-btn" id="refresh-data-btn" title="Refresh Data">
                         <i class="fas fa-sync-alt"></i>
                     </button>
@@ -599,7 +599,7 @@
 
             <main class="main-content">
                 <!-- PAGE 1: FLEET OVERVIEW -->
-                <div id="fleet-overview" class="page active">
+                <div id="fleet-overview" class="page">
                     <h2 class="page-header">Fleet Optimization Overview</h2>
                     <div class="stats-grid">
                         <div class="stat-card">
@@ -623,7 +623,7 @@
                         <div class="grid-card">
                             <h3>Fleet Allocation Analysis</h3>
                             <div class="chart-container">
-                                <canvas id="fleetAllocationChart"></canvas>
+                                <canvas id="fleetAllocationChart" data-rendered="true" width="1250" height="800" style="display: block; box-sizing: border-box; height: 400px; width: 625px;"></canvas>
                             </div>
                         </div>
                         <div class="grid-card ml-insights">
@@ -641,97 +641,97 @@
                         <div class="table-container">
                             <table class="custom-table" id="recommendationsTable">
                                 <thead><tr><th>Train ID</th><th>Recommended Action</th><th>Priority Score</th><th>ML Confidence</th><th>Failure Risk</th></tr></thead>
-                                <tbody></tbody>
+                                <tbody><tr class=""><td>CR104</td><td><span class="status-indicator status-yellow">Maintenance</span></td><td>95.5</td><td>98.0%</td><td>92.0%</td></tr><tr class=""><td>CR115</td><td><span class="status-indicator status-yellow">Maintenance</span></td><td>88.2</td><td>95.0%</td><td>85.0%</td></tr><tr class=""><td>CR118</td><td><span class="status-indicator status-yellow">Maintenance</span></td><td>92.1</td><td>97.0%</td><td>88.0%</td></tr><tr class=""><td>CR107</td><td><span class="status-indicator status-green">Service</span></td><td>30.1</td><td>99.0%</td><td>15.0%</td></tr><tr class=""><td>CR101</td><td><span class="status-indicator status-green">Service</span></td><td>25.4</td><td>99.0%</td><td>12.0%</td></tr><tr class="hidden-row" style="display: table-row;"><td>CR121</td><td><span class="status-indicator status-green">Service</span></td><td>35.8</td><td>98.0%</td><td>20.0%</td></tr><tr class="hidden-row" style="display: table-row;"><td>CR109</td><td><span class="status-indicator status-yellow">Maintenance</span></td><td>85.0</td><td>94.0%</td><td>81.0%</td></tr><tr class="hidden-row" style="display: table-row;"><td>CR123</td><td><span class="status-indicator status-green">Service</span></td><td>22.0</td><td>99.0%</td><td>10.0%</td></tr></tbody>
                             </table>
-                            <button class="view-all-btn" data-table="recommendationsTable">View All</button>
+                            <button class="view-all-btn" data-table="recommendationsTable">Show Less</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- PAGE 2: FITNESS CERTIFICATES -->
-                <div id="fitness-certs" class="page">
+                <div id="fitness-certs" class="page active">
                     <h2 class="page-header">Fitness Certificate Management</h2>
                     <div class="stats-grid">
                          <div class="stat-card">
                             <div class="card-icon"><i class="fas fa-file-alt"></i></div>
-                            <div class="card-info"><p>Total Certificates</p><span id="total-certs">50</span></div>
+                            <div class="card-info"><p>Total Certificates</p><span id="total-certs">1</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon" style="color: var(--green);"><i class="fas fa-check-circle"></i></div>
-                            <div class="card-info"><p>Valid</p><span id="valid-certs">40 (80%)</span></div>
+                            <div class="card-info"><p>Valid</p><span id="valid-certs">0 (0.0%)</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon" style="color: var(--red);"><i class="fas fa-times-circle"></i></div>
-                            <div class="card-info"><p>Expired</p><span id="expired-certs">5 (10%)</span></div>
+                            <div class="card-info"><p>Expired</p><span id="expired-certs">1 (100.0%)</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon" style="color: var(--orange);"><i class="fas fa-sync-alt"></i></div>
-                            <div class="card-info"><p>Pending/Renewal</p><span id="pending-certs">5 (10%)</span></div>
+                            <div class="card-info"><p>Pending/Renewal</p><span id="pending-certs">0 (0.0%)</span></div>
                         </div>
                     </div>
                     <div class="dashboard-grid">
                         <div class="grid-card">
                             <h3>Certificate Status Distribution</h3>
                             <div class="chart-container">
-                                <canvas id="certificateStatusChart"></canvas>
+                                <canvas id="certificateStatusChart" width="600" height="800" style="display: block; box-sizing: border-box; height: 400px; width: 300px;" data-rendered="true"></canvas>
                             </div>
                         </div>
                         <div class="grid-card">
                             <h3>Validity Periods by Department</h3>
                             <div class="chart-container">
-                                <canvas id="validityDepartmentChart"></canvas>
+                                <canvas id="validityDepartmentChart" width="600" height="800" style="display: block; box-sizing: border-box; height: 400px; width: 300px;"></canvas>
                             </div>
                         </div>
                     </div>
                     <div class="grid-card" style="margin-top: 1.5rem;">
                         <h3>Certificate Details</h3>
                         <div class="filters">
-                            <select id="cert-dept-filter"><option value="All">All Departments</option></select>
-                            <select id="cert-status-filter"><option value="All">All Statuses</option></select>
+                            <select id="cert-dept-filter"><option value="All">All Departments</option><option value="Rolling Stock">Rolling Stock</option><option value="Signaling">Signaling</option><option value="Track">Track</option><option value="Electrical">Electrical</option></select>
+                            <select id="cert-status-filter"><option value="All">All Statuses</option><option value="Valid">Valid</option><option value="Expired">Expired</option><option value="Pending">Pending</option><option value="Renewal">Renewal</option></select>
                             <input type="text" id="cert-search-filter" placeholder="Search Train ID...">
                         </div>
                         <div class="table-container">
                             <table class="custom-table" id="certificatesTable">
                                 <thead><tr><th>Cert ID</th><th>Train ID</th><th>Department</th><th>Status</th><th>Expiry Date</th><th>Priority</th></tr></thead>
-                                <tbody></tbody>
+                                <tbody><tr class=""><td>CERT-002</td><td>CR104</td><td>Signaling</td><td><span class="status-indicator status-red">Expired</span></td><td>2025-08-15</td><td>Critical</td></tr></tbody>
                             </table>
-                             <button class="view-all-btn" data-table="certificatesTable">View All</button>
+                             <button class="view-all-btn" data-table="certificatesTable">Show Less</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- PAGE 3: MAINTENANCE & JOBS -->
                 <div id="maintenance" class="page">
-                    <h2 class="page-header">Maintenance & Job Management</h2>
+                    <h2 class="page-header">Maintenance &amp; Job Management</h2>
                      <div class="stats-grid">
                         <div class="stat-card">
                             <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
-                            <div class="card-info"><p>Total Job Cards</p><span id="total-jobs">150</span></div>
+                            <div class="card-info"><p>Total Job Cards</p><span id="total-jobs">7</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon" style="color: var(--orange);"><i class="fas fa-folder-open"></i></div>
-                            <div class="card-info"><p>Open Jobs</p><span id="open-jobs">35</span></div>
+                            <div class="card-info"><p>Open Jobs</p><span id="open-jobs">5</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon" style="color: var(--red);"><i class="fas fa-exclamation-triangle"></i></div>
-                            <div class="card-info"><p>Critical Jobs</p><span id="critical-jobs">8</span></div>
+                            <div class="card-info"><p>Critical Jobs</p><span id="critical-jobs">1</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon"><i class="fas fa-clock"></i></div>
-                            <div class="card-info"><p>Avg. Est. Hours</p><span id="avg-hours">4.5</span></div>
+                            <div class="card-info"><p>Avg. Est. Hours</p><span id="avg-hours">5.4</span></div>
                         </div>
                     </div>
                     <div class="dashboard-grid">
                         <div class="grid-card">
                             <h3>Job Status Distribution</h3>
                             <div class="chart-container">
-                                <canvas id="jobStatusChart"></canvas>
+                                <canvas id="jobStatusChart" width="975" height="800" style="display: block; box-sizing: border-box; height: 400px; width: 487px;" data-rendered="true"></canvas>
                             </div>
                         </div>
                         <div class="grid-card">
                             <h3>Priority Distribution</h3>
                             <div class="chart-container">
-                                <canvas id="jobPriorityChart"></canvas>
+                                <canvas id="jobPriorityChart" width="975" height="800" style="display: block; box-sizing: border-box; height: 400px; width: 487px;"></canvas>
                             </div>
                         </div>
                     </div>
@@ -740,16 +740,16 @@
                         <div class="table-container">
                             <table class="custom-table" id="jobsTable">
                                 <thead><tr><th>Work Order ID</th><th>Train ID</th><th>Work Type</th><th>Priority</th><th>Status</th><th>Est. Hours</th><th>Created Date</th><th>Actions</th></tr></thead>
-                                <tbody></tbody>
+                                <tbody><tr data-job-id="WO-001"><td>WO-001</td><td>CR115</td><td>Corrective</td><td><span class="status-indicator status-red">Critical</span></td><td class="status-cell"><span class="status-indicator status-orange">Open</span></td><td>8</td><td>2025-09-24</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn" title="Mark as Done"><i class="fas fa-check-circle"></i></button></td></tr><tr data-job-id="WO-002" class="completed"><td>WO-002</td><td>CR102</td><td>Preventive</td><td><span class="status-indicator status-yellow">Medium</span></td><td class="status-cell"><span class="status-indicator status-green">Completed</span></td><td>4</td><td>2025-09-23</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn done" title="Mark as Done" disabled=""><i class="fas fa-check-circle"></i></button></td></tr><tr data-job-id="WO-003" class="completed"><td>WO-003</td><td>CR108</td><td>Preventive</td><td><span class="status-indicator status-green">Low</span></td><td class="status-cell"><span class="status-indicator status-green">Completed</span></td><td>2</td><td>2025-09-22</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn done" title="Mark as Done" disabled=""><i class="fas fa-check-circle"></i></button></td></tr><tr data-job-id="WO-004"><td>WO-004</td><td>CR120</td><td>Corrective</td><td><span class="status-indicator status-orange">High</span></td><td class="status-cell"><span class="status-indicator status-orange">Open</span></td><td>12</td><td>2025-09-24</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn" title="Mark as Done"><i class="fas fa-check-circle"></i></button></td></tr><tr data-job-id="WO-005"><td>WO-005</td><td>CR105</td><td>Inspection</td><td><span class="status-indicator status-yellow">Medium</span></td><td class="status-cell"><span class="status-indicator status-orange">Open</span></td><td>3</td><td>2025-09-23</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn" title="Mark as Done"><i class="fas fa-check-circle"></i></button></td></tr><tr class="hidden-row" data-job-id="WO-006" style="display: table-row;"><td>WO-006</td><td>CR111</td><td>Corrective</td><td><span class="status-indicator status-orange">High</span></td><td class="status-cell"><span class="status-indicator status-orange">Open</span></td><td>6</td><td>2025-09-25</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn" title="Mark as Done"><i class="fas fa-check-circle"></i></button></td></tr><tr class="hidden-row" data-job-id="WO-007" style="display: table-row;"><td>WO-007</td><td>CR109</td><td>Preventive</td><td><span class="status-indicator status-green">Low</span></td><td class="status-cell"><span class="status-indicator status-grey">On Hold</span></td><td>2.5</td><td>2025-09-25</td><td class="actions"><button class="action-btn download-btn" title="Download Job Card"><i class="fas fa-download"></i></button><button class="action-btn complete-btn" title="Mark as Done"><i class="fas fa-check-circle"></i></button></td></tr></tbody>
                             </table>
-                            <button class="view-all-btn" data-table="jobsTable">View All</button>
+                            <button class="view-all-btn" data-table="jobsTable">Show Less</button>
                         </div>
                     </div>
                 </div>
                 
                 <!-- PAGE 4: TRAIN CLEANING -->
                 <div id="cleaning" class="page">
-                    <h2 class="page-header">Train Cleaning & Worker Management</h2>
+                    <h2 class="page-header">Train Cleaning &amp; Worker Management</h2>
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="card-icon"><i class="fas fa-users"></i></div>
@@ -774,7 +774,7 @@
                             <button class="btn-primary" id="auto-assign-btn"><i class="fas fa-robot"></i> Auto-Assign Cleaning Slots</button>
                             <button class="btn-secondary" id="refresh-assignments-btn"><i class="fas fa-sync-alt"></i> Refresh Assignments</button>
                             <div style="display:flex; align-items:center; gap:0.5rem">
-                               <span>Priority Opt.</span> <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                               <span>Priority Opt.</span> <label class="switch"><input type="checkbox" checked=""><span class="slider round"></span></label>
                             </div>
                         </div>
                          <div id="cleaningAssignments" style="margin-top: 1.5rem;">
@@ -799,7 +799,7 @@
                 
                 <!-- PAGE 5: MILEAGE BALANCING -->
                 <div id="mileage" class="page">
-                    <h2 class="page-header">Mileage Balancing & Component Wear</h2>
+                    <h2 class="page-header">Mileage Balancing &amp; Component Wear</h2>
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="card-icon"><i class="fas fa-train"></i></div>
@@ -846,7 +846,7 @@
 
                 <!-- PAGE 6: DEPOT PATHFINDING -->
                 <div id="depot" class="page">
-                    <h2 class="page-header">Depot Pathfinding & Stabling Optimization</h2>
+                    <h2 class="page-header">Depot Pathfinding &amp; Stabling Optimization</h2>
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="card-icon"><i class="fas fa-road"></i></div>
@@ -905,7 +905,7 @@
                         <div class="schedule-controls">
                             <button class="btn-primary" id="generate-schedule-btn"><i class="fas fa-robot"></i> Auto-Generate</button>
                             <button class="btn-secondary" id="optimize-schedule-btn"><i class="fas fa-bolt"></i> Optimize Plan</button>
-                            <button class="btn-secondary" id="save-schedule-btn"><i class="fas fa-save"></i> Save & Confirm</button>
+                            <button class="btn-secondary" id="save-schedule-btn"><i class="fas fa-save"></i> Save &amp; Confirm</button>
                         </div>
                         <div class="table-container">
                             <table class="custom-table" id="scheduleTable">
@@ -1036,6 +1036,113 @@
                     </div>
                     <div id="scenario-content" style="margin-top: 1.5rem;">
                         <!-- Scenario details will be injected here -->
+                    </div>
+                </div>
+
+                <!-- PAGE 11: INVENTORY MANAGEMENT -->
+                <div id="inventory" class="page">
+                    <h2 class="page-header">Spare Parts Inventory Management</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="card-icon"><i class="fas fa-boxes"></i></div>
+                            <div class="card-info"><p>Total Parts</p><span id="total-parts">50</span></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="card-icon" style="color: var(--red);"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="card-info"><p>Needs Reorder</p><span id="needs-reorder">12 (24.0%)</span></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="card-icon" style="color: var(--orange);"><i class="fas fa-fire"></i></div>
+                            <div class="card-info"><p>Critical Priority</p><span id="critical-priority-parts">5</span></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="card-icon" style="color: var(--yellow);"><i class="fas fa-clock"></i></div>
+                            <div class="card-info"><p>Avg Lead Time</p><span id="avg-lead-time">18.5 days</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Critical Reorder Alerts -->
+                    <div class="grid-card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--red);">
+                        <h3><i class="fas fa-bell" style="color: var(--red);"></i> Critical Reorder Alerts</h3>
+                        <div id="critical-reorder-alerts">
+                            <!-- Critical alerts will be dynamically populated -->
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="grid-card">
+                            <h3>Stock Status Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="stockStatusChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="grid-card">
+                            <h3>Parts by Category</h3>
+                            <div class="chart-container">
+                                <canvas id="categoryDistributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="grid-card">
+                            <h3>Supplier Performance</h3>
+                            <div class="chart-container">
+                                <canvas id="supplierPerformanceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="grid-card">
+                            <h3>Criticality vs Lead Time</h3>
+                            <div class="chart-container">
+                                <canvas id="criticalityLeadTimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Inventory Details Table -->
+                    <div class="grid-card" style="margin-top: 1.5rem;">
+                        <h3>Inventory Details</h3>
+                        <div class="filters">
+                            <select id="inventory-category-filter">
+                                <option value="All">All Categories</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="HVAC">HVAC</option>
+                                <option value="Safety">Safety</option>
+                            </select>
+                            <select id="inventory-criticality-filter">
+                                <option value="All">All Criticality</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                            <select id="inventory-status-filter">
+                                <option value="All">All Status</option>
+                                <option value="needs_reorder">Needs Reorder</option>
+                                <option value="sufficient">Sufficient Stock</option>
+                            </select>
+                            <input type="text" id="inventory-search-filter" placeholder="Search part name or ID...">
+                        </div>
+                        <div class="table-container">
+                            <table class="custom-table" id="inventoryTable">
+                                <thead>
+                                    <tr>
+                                        <th>Part ID</th>
+                                        <th>Part Name</th>
+                                        <th>Category</th>
+                                        <th>Available</th>
+                                        <th>Reorder Level</th>
+                                        <th>Status</th>
+                                        <th>Criticality</th>
+                                        <th>Supplier</th>
+                                        <th>Lead Time</th>
+                                        <th>Unit Cost</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                            <button class="view-all-btn" data-table="inventoryTable">View All</button>
+                        </div>
                     </div>
                 </div>
             </main>
@@ -1329,6 +1436,29 @@
                     { id: "CR123", score: 79.9, condition: 63.5, severity: "High", criticality: 7.9, time: 65 },
                     { id: "CR105", score: 75.3, condition: 68.2, severity: "High", criticality: 7.5, time: 61 }
                 ]
+            },
+            inventory: {
+                summary: { total_parts: 50, needs_reorder: 12, reorder_rate: 24.0, critical_priority: 5, avg_lead_time: 18.5 },
+                parts: [
+                    { id: "P001", name: "HVAC Filter", category: "Mechanical", available: 3, reorder_level: 7, status: "reorder", criticality: "Medium", supplier: "UrbanRail Supplies", lead_time: 26, unit_cost: 48169 },
+                    { id: "P002", name: "Gear Box", category: "Electrical", available: 3, reorder_level: 6, status: "reorder", criticality: "Low", supplier: "UrbanRail Supplies", lead_time: 8, unit_cost: 23586 },
+                    { id: "P003", name: "Main Fuse", category: "HVAC", available: 14, reorder_level: 8, status: "sufficient", criticality: "High", supplier: "TechnoRail India", lead_time: 29, unit_cost: 43561 },
+                    { id: "P019", name: "Air Compressor", category: "Safety", available: 0, reorder_level: 5, status: "critical", criticality: "High", supplier: "RailTech Ltd", lead_time: 23, unit_cost: 23927 },
+                    { id: "P028", name: "Pantograph Shoe", category: "HVAC", available: 2, reorder_level: 6, status: "critical", criticality: "High", supplier: "TechnoRail India", lead_time: 25, unit_cost: 31626 },
+                    { id: "P039", name: "Suspension Spring", category: "Safety", available: 2, reorder_level: 9, status: "critical", criticality: "Medium", supplier: "ABC Spares", lead_time: 28, unit_cost: 10103 },
+                    { id: "P021", name: "Track Circuit Relay", category: "Mechanical", available: 6, reorder_level: 9, status: "reorder", criticality: "High", supplier: "MetroParts Co.", lead_time: 19, unit_cost: 24280 },
+                    { id: "P022", name: "Driver Display Panel", category: "HVAC", available: 4, reorder_level: 5, status: "reorder", criticality: "Medium", supplier: "UrbanRail Supplies", lead_time: 30, unit_cost: 7243 },
+                    { id: "P015", name: "HVAC Filter", category: "Electrical", available: 8, reorder_level: 10, status: "reorder", criticality: "High", supplier: "TechnoRail India", lead_time: 20, unit_cost: 36508 },
+                    { id: "P031", name: "Rectifier Unit", category: "HVAC", available: 9, reorder_level: 2, status: "sufficient", criticality: "High", supplier: "ABC Spares", lead_time: 25, unit_cost: 44517 },
+                    { id: "P050", name: "Brake Disc", category: "HVAC", available: 7, reorder_level: 4, status: "sufficient", criticality: "High", supplier: "TechnoRail India", lead_time: 26, unit_cost: 17419 },
+                    { id: "P035", name: "Battery Pack", category: "Safety", available: 8, reorder_level: 9, status: "reorder", criticality: "High", supplier: "MetroParts Co.", lead_time: 23, unit_cost: 2315 }
+                ],
+                categories: {
+                    "Mechanical": 12, "Electrical": 11, "HVAC": 15, "Safety": 12
+                },
+                suppliers: {
+                    "UrbanRail Supplies": 8, "TechnoRail India": 12, "RailTech Ltd": 14, "MetroParts Co.": 10, "ABC Spares": 6
+                }
             }
         };
 
@@ -1662,11 +1792,231 @@
             renderScenario(selector.value);
         };
         
+        const initInventory = () => {
+            if (state.allCharts['stockStatusChart'] && document.getElementById('stockStatusChart').dataset.rendered === "true") return;
+            const inventory = EMBEDDED_DATA.inventory;
+            
+            // Update stats
+            document.getElementById('total-parts').textContent = inventory.summary.total_parts;
+            document.getElementById('needs-reorder').textContent = `${inventory.summary.needs_reorder} (${inventory.summary.reorder_rate}%)`;
+            document.getElementById('critical-priority-parts').textContent = inventory.summary.critical_priority;
+            document.getElementById('avg-lead-time').textContent = `${inventory.summary.avg_lead_time} days`;
+            
+            // Critical reorder alerts
+            const criticalParts = inventory.parts.filter(p => p.status === 'critical');
+            const alertsDiv = document.getElementById('critical-reorder-alerts');
+            if (criticalParts.length > 0) {
+                alertsDiv.innerHTML = criticalParts.map(part => 
+                    `<div class="alert-item" style="background-color: var(--bg-dark-secondary); border: 1px solid var(--red); border-radius: 8px; padding: 1rem; margin-bottom: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--red); font-size: 1.2rem;"></i>
+                            <div style="flex-grow: 1;">
+                                <strong style="color: var(--text-dark);">${part.name} (${part.id})</strong>
+                                <p style="color: var(--text-dark-secondary); margin: 0.25rem 0 0 0; font-size: 0.9rem;">
+                                    Stock: ${part.available} | Reorder Level: ${part.reorder_level} | Lead Time: ${part.lead_time} days | Supplier: ${part.supplier}
+                                </p>
+                            </div>
+                            <span class="status-indicator status-red" style="white-space: nowrap;">CRITICAL</span>
+                        </div>
+                    </div>`
+                ).join('');
+            } else {
+                alertsDiv.innerHTML = '<p style="color: var(--text-dark-secondary); text-align: center; padding: 1rem;">No critical reorder alerts at this time.</p>';
+            }
+            
+            const colors = state.isLightMode ? chartColors.light : chartColors.dark;
+            
+            // Stock Status Chart
+            const statusCounts = {
+                'Sufficient Stock': inventory.parts.filter(p => p.status === 'sufficient').length,
+                'Needs Reorder': inventory.parts.filter(p => p.status === 'reorder').length,
+                'Critical': inventory.parts.filter(p => p.status === 'critical').length
+            };
+            createChart(document.getElementById('stockStatusChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(statusCounts),
+                    datasets: [{
+                        data: Object.values(statusCounts),
+                        backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                        borderColor: colors.borderColor
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: colors.textColor } },
+                        tooltip: { backgroundColor: colors.tooltipBg }
+                    }
+                }
+            });
+            
+            // Category Distribution Chart
+            createChart(document.getElementById('categoryDistributionChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(inventory.categories),
+                    datasets: [{
+                        label: 'Parts Count',
+                        data: Object.values(inventory.categories),
+                        backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { ticks: { color: colors.textColor }, grid: { color: colors.gridColor } },
+                        y: { ticks: { color: colors.textColor }, grid: { color: colors.gridColor } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: colors.tooltipBg }
+                    }
+                }
+            });
+            
+            // Supplier Performance Chart
+            createChart(document.getElementById('supplierPerformanceChart').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(inventory.suppliers),
+                    datasets: [{
+                        data: Object.values(inventory.suppliers),
+                        backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'],
+                        borderColor: colors.borderColor
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: colors.textColor } },
+                        tooltip: { backgroundColor: colors.tooltipBg }
+                    }
+                }
+            });
+            
+            // Criticality vs Lead Time Scatter
+            const criticalityMapping = { 'High': 3, 'Medium': 2, 'Low': 1 };
+            const scatterData = inventory.parts.map(part => ({
+                x: part.lead_time,
+                y: criticalityMapping[part.criticality] || 1,
+                label: part.name,
+                backgroundColor: part.status === 'critical' ? '#EF4444' : (part.status === 'reorder' ? '#F59E0B' : '#10B981')
+            }));
+            
+            createChart(document.getElementById('criticalityLeadTimeChart').getContext('2d'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Parts',
+                        data: scatterData,
+                        backgroundColor: scatterData.map(d => d.backgroundColor),
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Lead Time (days)', color: colors.textColor },
+                            ticks: { color: colors.textColor },
+                            grid: { color: colors.gridColor }
+                        },
+                        y: {
+                            title: { display: true, text: 'Criticality Level', color: colors.textColor },
+                            ticks: {
+                                color: colors.textColor,
+                                callback: function(value) {
+                                    const labels = { 1: 'Low', 2: 'Medium', 3: 'High' };
+                                    return labels[value] || value;
+                                }
+                            },
+                            grid: { color: colors.gridColor },
+                            min: 0.5,
+                            max: 3.5
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: colors.tooltipBg,
+                            callbacks: {
+                                title: function(context) {
+                                    return context[0].raw.label;
+                                },
+                                label: function(context) {
+                                    const criticalityLabels = { 1: 'Low', 2: 'Medium', 3: 'High' };
+                                    return [`Lead Time: ${context.parsed.x} days`, `Criticality: ${criticalityLabels[context.parsed.y]}`];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            document.getElementById('stockStatusChart').dataset.rendered = "true";
+            
+            // Populate inventory table with filters
+            const populateInventoryTable = (filteredData) => {
+                const statusClasses = { 'critical': 'red', 'reorder': 'orange', 'sufficient': 'green' };
+                const criticalityClasses = { 'High': 'red', 'Medium': 'yellow', 'Low': 'green' };
+                populateTable('inventoryTable', filteredData, (part, index) => 
+                    `<tr class="${index >= 10 ? 'hidden-row' : ''}">
+                        <td>${part.id}</td>
+                        <td>${part.name}</td>
+                        <td>${part.category}</td>
+                        <td>${part.available}</td>
+                        <td>${part.reorder_level}</td>
+                        <td><span class="status-indicator status-${statusClasses[part.status]}">${part.status.charAt(0).toUpperCase() + part.status.slice(1)}</span></td>
+                        <td><span class="status-indicator status-${criticalityClasses[part.criticality]}">${part.criticality}</span></td>
+                        <td>${part.supplier}</td>
+                        <td>${part.lead_time} days</td>
+                        <td>₹${part.unit_cost.toLocaleString()}</td>
+                    </tr>`
+                );
+            };
+            
+            // Setup filters
+            const categoryFilter = document.getElementById('inventory-category-filter');
+            const criticalityFilter = document.getElementById('inventory-criticality-filter');
+            const statusFilter = document.getElementById('inventory-status-filter');
+            const searchFilter = document.getElementById('inventory-search-filter');
+            
+            const applyInventoryFilters = () => {
+                const category = categoryFilter.value;
+                const criticality = criticalityFilter.value;
+                const status = statusFilter.value;
+                const search = searchFilter.value.toLowerCase();
+                
+                const filtered = inventory.parts.filter(part => 
+                    (category === 'All' || part.category === category) &&
+                    (criticality === 'All' || part.criticality === criticality) &&
+                    (status === 'All' || (status === 'needs_reorder' ? (part.status === 'reorder' || part.status === 'critical') : part.status === 'sufficient')) &&
+                    (part.name.toLowerCase().includes(search) || part.id.toLowerCase().includes(search))
+                );
+                
+                populateInventoryTable(filtered);
+            };
+            
+            categoryFilter.onchange = applyInventoryFilters;
+            criticalityFilter.onchange = applyInventoryFilters;
+            statusFilter.onchange = applyInventoryFilters;
+            searchFilter.oninput = applyInventoryFilters;
+            
+            // Initial population
+            applyInventoryFilters();
+        };
+        
         // --- Chart Initializer Mapping ---
         const chartInitializers = {
             'fleet-overview': initFleetOverview, 'fitness-certs': initFitnessCerts, 'maintenance': initMaintenance,
             'cleaning': initCleaning, 'mileage': initMileage, 'depot': initDepot, 'scheduling': initScheduling,
-            'ml-insights': initML, 'priority': initPriority, 'scenario': initScenario
+            'ml-insights': initML, 'priority': initPriority, 'scenario': initScenario, 'inventory': initInventory
         };
         
         const populateTable = (tableId, data, rowTemplate) => {
@@ -1742,6 +2092,8 @@
         checkLoginStatus();
     });
     </script>
+
+
+
 </body>
 </html>
-
